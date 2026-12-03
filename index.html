@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[BRAND_LOGO] — South Asia Freelance Marketplace</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            saffron: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & utility refinements */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .carousel-slide {
+      transition: opacity 0.65s ease-in-out, transform 0.65s ease-in-out;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        
+        <!-- Left: Generic [BRAND_LOGO] Slot & Desktop Nav -->
+        <div class="flex items-center gap-6">
+          <button onclick="navigate('home')" class="flex items-center gap-2 focus:outline-none group" aria-label="Home">
+            <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border-2 border-dashed border-brand-700 bg-brand-50 text-brand-800 font-display font-extrabold text-sm sm:text-base tracking-wider group-hover:bg-brand-100 transition">
+              [BRAND_LOGO]
+            </span>
+          </button>
+
+          <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+            <button data-route="home" onclick="navigate('home')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition">
+              Home
+            </button>
+            <button data-route="jobs" onclick="navigate('jobs')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition">
+              Find Work
+            </button>
+            <button data-route="talent" onclick="navigate('talent')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition">
+              Find Talent
+            </button>
+            <button data-route="profile" onclick="navigate('profile')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition">
+              Profile
+            </button>
+            <button data-route="workspace" onclick="navigate('workspace')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition flex items-center gap-1.5">
+              Workspace
+              <span id="nav-workspace-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-saffron-100 text-saffron-600">2</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right: Currency Selector, Role Mode Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Multi-Currency Switcher -->
+          <div class="relative">
+            <label for="currency-selector" class="sr-only">Currency</label>
+            <select id="currency-selector" onchange="changeCurrency(this.value)"
+              class="appearance-none bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs sm:text-sm font-semibold pl-3 pr-7 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-600 cursor-pointer transition">
+              <option value="USD">USD ($)</option>
+              <option value="BDT">BDT (৳)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="PKR">PKR (₨)</option>
+              <option value="NPR">NPR (रू)</option>
+              <option value="LKR">LKR (Rs)</option>
+              <option value="BTN">BTN (Nu.)</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-slate-500 text-xs">▼</span>
+          </div>
+
+          <!-- Dual-Sided Role Toggle (Buyer / Freelancer) -->
+          <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Account Mode">
+            <button id="role-btn-freelancer" onclick="setRole('freelancer')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              Freelancer
+            </button>
+            <button id="role-btn-buyer" onclick="setRole('buyer')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              Buyer
+            </button>
+          </div>
+
+          <!-- Quick Action CTA (Adapts to Role) -->
+          <button id="header-primary-cta" onclick="handleHeaderCTA()"
+            class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            + Post a Job
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Open Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+        <span class="text-xs font-semibold text-slate-600">Active Mode:</span>
+        <div class="flex items-center bg-white p-1 rounded-lg border border-slate-200">
+          <button id="mobile-role-freelancer" onclick="setRole('freelancer')" class="px-3 py-1 rounded-md text-xs font-bold transition">Freelancer</button>
+          <button id="mobile-role-buyer" onclick="setRole('buyer')" class="px-3 py-1 rounded-md text-xs font-bold transition">Buyer</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-1">
+        <button data-route="home" onclick="navigate('home'); toggleMobileMenu()" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">🏠 Home</button>
+        <button data-route="jobs" onclick="navigate('jobs'); toggleMobileMenu()" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">💼 Find Work (Jobs)</button>
+        <button data-route="talent" onclick="navigate('talent'); toggleMobileMenu()" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">🌟 Find Talent (Directory)</button>
+        <button data-route="profile" onclick="navigate('profile'); toggleMobileMenu()" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">👤 Profile & Portfolio</button>
+        <button data-route="workspace" onclick="navigate('workspace'); toggleMobileMenu()" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">📊 Workspace Dashboard</button>
+      </div>
+      <button onclick="openPostJobDrawer(); toggleMobileMenu()" class="w-full py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold shadow-sm">
+        + Post a New Job
+      </button>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="app-root" class="flex-grow">
+    <!-- Dynamic Page Content Rendered Here -->
+  </main>
+
+  <!-- Footer with Generic [BRAND_LOGO] -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border-2 border-dashed border-brand-400 bg-slate-800 text-brand-300 font-display font-extrabold text-sm tracking-wider">
+            [BRAND_LOGO]
+          </span>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            South Asia’s borderless freelance marketplace connecting verified digital talent and ambitious businesses across Bangladesh, India, Nepal, Pakistan, Bhutan, and Sri Lanka.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs">
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇧🇩 BD</span>
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇮🇳 IN</span>
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇳🇵 NP</span>
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇵🇰 PK</span>
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇧🇹 BT</span>
+            <span class="px-2 py-1 rounded bg-slate-800 text-slate-300">🇱🇰 LK</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-3">Marketplace</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigate('jobs')" class="hover:text-brand-400 transition">Browse Open Jobs</button></li>
+            <li><button onclick="navigate('talent')" class="hover:text-brand-400 transition">Hire South Asian Talent</button></li>
+            <li><button onclick="openPostJobDrawer()" class="hover:text-brand-400 transition">Post a Project</button></li>
+            <li><button onclick="navigate('workspace')" class="hover:text-brand-400 transition">Escrow & Workspace</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-3">Top Categories</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="filterTalentByCategory('ai')" class="hover:text-brand-400 transition">AI Services & Prompting</button></li>
+            <li><button onclick="filterTalentByCategory('video')" class="hover:text-brand-400 transition">Video Editing & Reels</button></li>
+            <li><button onclick="filterTalentByCategory('social')" class="hover:text-brand-400 transition">Social Media Marketing</button></li>
+            <li><button onclick="filterTalentByCategory('design')" class="hover:text-brand-400 transition">Graphic & UI/UX Design</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-3">Regional Payment Rails</h4>
+          <p class="text-xs text-slate-400 mb-3">Instant local escrow deposits & fast freelancer withdrawals:</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-md bg-pink-950/60 border border-pink-700/50 text-pink-300 text-xs font-semibold">bKash</span>
+            <span class="px-2.5 py-1 rounded-md bg-orange-950/60 border border-orange-700/50 text-orange-300 text-xs font-semibold">Nagad</span>
+            <span class="px-2.5 py-1 rounded-md bg-indigo-950/60 border border-indigo-700/50 text-indigo-300 text-xs font-semibold">UPI</span>
+            <span class="px-2.5 py-1 rounded-md bg-red-950/60 border border-red-700/50 text-red-300 text-xs font-semibold">JazzCash</span>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 text-xs font-semibold">eSewa</span>
+            <span class="px-2.5 py-1 rounded-md bg-purple-950/60 border border-purple-700/50 text-purple-300 text-xs font-semibold">Khalti</span>
+            <span class="px-2.5 py-1 rounded-md bg-sky-950/60 border border-sky-700/50 text-sky-300 text-xs font-semibold">FriMi</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-950/60 border border-amber-700/50 text-amber-300 text-xs font-semibold">mBoB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 <span class="text-slate-300 font-semibold">[BRAND_LOGO]</span> Regional Marketplace. All rights reserved.</p>
+        <p>Built for Cross-Border South Asian Digital Commerce</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & SLIDE-OVER DRAWERS                                           -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Post a Job Slide-Over Drawer -->
+  <div id="post-job-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closePostJobDrawer()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-lg w-full bg-white shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-brand-50/50">
+        <div>
+          <h3 class="text-lg font-display font-bold text-slate-900">Post a New Job</h3>
+          <p class="text-xs text-slate-500">Publish instantly to South Asian freelancers</p>
+        </div>
+        <button onclick="closePostJobDrawer()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 transition">✕</button>
+      </div>
+      <form id="post-job-form" onsubmit="submitNewJob(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Job Title *</label>
+          <input type="text" id="job-input-title" required placeholder="e.g., AI Short-Form Video Editor for Tech Channel"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Category *</label>
+            <select id="job-input-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="ai">AI Services & Prompting</option>
+              <option value="video">Video Editing & Reels</option>
+              <option value="social">Social Media Marketing</option>
+              <option value="design">Graphic & UI/UX Design</option>
+              <option value="dev">Web & App Development</option>
+              <option value="writing">Content & Copywriting</option>
+              <option value="seo">SEO & Growth</option>
+              <option value="va">Virtual Assistance</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Client Country *</label>
+            <select id="job-input-country" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="BD">🇧🇩 Bangladesh</option>
+              <option value="IN">🇮🇳 India</option>
+              <option value="NP">🇳🇵 Nepal</option>
+              <option value="PK">🇵🇰 Pakistan</option>
+              <option value="BT">🇧🇹 Bhutan</option>
+              <option value="LK">🇱🇰 Sri Lanka</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Budget Type *</label>
+            <select id="job-input-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="Fixed">Fixed Price</option>
+              <option value="Hourly">Hourly Rate</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Budget (USD Base $) *</label>
+            <input type="number" id="job-input-budget" required min="5" max="10000" value="150"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Required Skills (comma-separated) *</label>
+          <input type="text" id="job-input-skills" required placeholder="e.g., Premiere Pro, Midjourney, CapCut, Hindi/English"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Project Description *</label>
+          <textarea id="job-input-desc" rows="4" required placeholder="Describe deliverables, timeline, and regional preferences..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+          <button type="button" onclick="closePostJobDrawer()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-sm transition">
+            Publish Job Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Apply / Submit Proposal Modal -->
+  <div id="apply-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeApplyModal()"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="font-display font-bold text-slate-900">Submit Proposal</h3>
+        <button onclick="closeApplyModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">✕</button>
+      </div>
+      <form onsubmit="submitProposal(event)" class="p-6 space-y-4">
+        <input type="hidden" id="apply-job-id" />
+        <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-100">
+          <p class="text-xs font-semibold text-brand-700 uppercase">Applying For</p>
+          <p id="apply-job-title" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+          <p id="apply-job-budget" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your Bid (USD Base $)</label>
+            <input type="number" id="apply-bid-usd" required min="5" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Payout Wallet</label>
+            <select id="apply-payout-method" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+              <option value="bKash (BD)">bKash (Bangladesh)</option>
+              <option value="Nagad (BD)">Nagad (Bangladesh)</option>
+              <option value="UPI (IN)">UPI Instant (India)</option>
+              <option value="JazzCash (PK)">JazzCash (Pakistan)</option>
+              <option value="eSewa (NP)">eSewa (Nepal)</option>
+              <option value="FriMi (LK)">FriMi (Sri Lanka)</option>
+              <option value="mBoB (BT)">mBoB (Bhutan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Cover Letter & Relevant Experience</label>
+          <textarea id="apply-cover-letter" rows="4" required placeholder="Highlight your past South Asian or global projects, turnaround time, and portfolio links..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeApplyModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-sm">Send Proposal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Freelancer Profile & Hire Modal -->
+  <div id="talent-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeTalentModal()"></div>
+    <div id="talent-modal-content" class="relative bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- 4. Portfolio Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-xs" onclick="closeLightbox()"></div>
+    <div id="lightbox-content" class="relative bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- 5. Escrow Funding Modal (Buyer Workspace) -->
+  <div id="escrow-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeEscrowModal()"></div>
+    <div class="relative bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 bg-brand-700 text-white flex items-center justify-between">
+        <h3 class="font-display font-bold">Regional Escrow Protection</h3>
+        <button onclick="closeEscrowModal()" class="text-white/80 hover:text-white">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <input type="hidden" id="escrow-proposal-id" />
+        <p class="text-sm text-slate-600">
+          Fund milestone escrow for <strong id="escrow-freelancer-name" class="text-slate-900"></strong>. Funds are held safely until you approve the final deliverables.
+        </p>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">Escrow Amount:</span>
+          <span id="escrow-amount-display" class="text-lg font-display font-extrabold text-brand-700"></span>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Regional Payment Gateway</label>
+          <div class="grid grid-cols-2 gap-2" id="escrow-rail-options">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-600">
+              <input type="radio" name="escrowRail" value="bKash / Nagad" checked class="text-brand-700" />
+              <span class="text-xs font-bold">🇧🇩 bKash / Nagad</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-600">
+              <input type="radio" name="escrowRail" value="UPI / Razorpay" class="text-brand-700" />
+              <span class="text-xs font-bold">🇮🇳 UPI / Razorpay</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-600">
+              <input type="radio" name="escrowRail" value="JazzCash / EasyPaisa" class="text-brand-700" />
+              <span class="text-xs font-bold">🇵🇰 JazzCash</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:border-brand-600">
+              <input type="radio" name="escrowRail" value="eSewa / Khalti" class="text-brand-700" />
+              <span class="text-xs font-bold">🇳🇵 eSewa / Khalti</span>
+            </label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeEscrowModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Cancel</button>
+          <button onclick="confirmHireEscrow()" class="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-sm">
+            Confirm & Fund Escrow
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (DATA, SLIDER, STATE, VIEWS)                   -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SEED DATA & LOCALIZATION CONSTANTS
+    // =========================================================================
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1, label: 'USD ($)' },
+      BDT: { symbol: '৳', rate: 119.5, label: 'BDT (৳)' },
+      INR: { symbol: '₹', rate: 84.0, label: 'INR (₹)' },
+      PKR: { symbol: '₨', rate: 278.0, label: 'PKR (₨)' },
+      NPR: { symbol: 'रू', rate: 134.5, label: 'NPR (रू)' },
+      LKR: { symbol: 'Rs', rate: 295.0, label: 'LKR (Rs)' },
+      BTN: { symbol: 'Nu.', rate: 84.0, label: 'BTN (Nu.)' }
+    };
+
+    const COUNTRIES = {
+      BD: { code: 'BD', name: 'Bangladesh', flag: '🇧🇩', payments: ['bKash', 'Nagad', 'Rocket'] },
+      IN: { code: 'IN', name: 'India', flag: '🇮🇳', payments: ['UPI', 'Razorpay', 'IMPS'] },
+      NP: { code: 'NP', name: 'Nepal', flag: '🇳🇵', payments: ['eSewa', 'Khalti', 'ConnectIPS'] },
+      PK: { code: 'PK', name: 'Pakistan', flag: '🇵🇰', payments: ['JazzCash', 'EasyPaisa', 'RAAST'] },
+      BT: { code: 'BT', name: 'Bhutan', flag: '🇧🇹', payments: ['mBoB', 'mpay', 'DK Bank'] },
+      LK: { code: 'LK', name: 'Sri Lanka', flag: '🇱🇰', payments: ['FriMi', 'Genie', 'LankaQR'] }
+    };
+
+    const CATEGORIES = [
+      { id: 'ai', name: 'AI Services & Prompting', short: 'AI Services', icon: '🤖', count: '1,240+ Pros', desc: 'Custom GPTs, ComfyUI, AI Video & Automation' },
+      { id: 'video', name: 'Video Editing & Reels', short: 'Video Editing', icon: '🎬', count: '980+ Pros', desc: 'YouTube Docs, Instagram Reels & Color Grading' },
+      { id: 'social', name: 'Social Media Marketing', short: 'Social Media', icon: '📱', count: '1,510+ Pros', desc: 'Regional Campaigns, Meta Ads & Growth' },
+      { id: 'design', name: 'Graphic & UI/UX Design', short: 'Design & UI/UX', icon: '🎨', count: '2,100+ Pros', desc: 'Figma Systems, Brand Identity & Packaging' },
+      { id: 'dev', name: 'Web & App Development', short: 'Web & App Dev', icon: '💻', count: '1,850+ Pros', desc: 'Full-Stack React, Next.js, Shopify & Flutter' },
+      { id: 'writing', name: 'Content & Copywriting', short: 'Content Writing', icon: '✍️', count: '890+ Pros', desc: 'Multilingual Copy, SEO Articles & Scripts' },
+      { id: 'seo', name: 'SEO & Growth', short: 'SEO & Growth', icon: '📈', count: '640+ Pros', desc: 'Technical Audits, Link Building & Local SEO' },
+      { id: 'va', name: 'Virtual Assistance', short: 'Virtual Assist', icon: '🗂️', count: '720+ Pros', desc: 'E-commerce Ops, Customer Support & CRM' }
+    ];
+
+    const HERO_SLIDES = [
+      {
+        id: 1,
+        image: 'https://image.pollinations.ai/prompt/portrait%20of%20a%20young%20south%20asian%20boy%20working%20creatively%20on%20a%20modern%20laptop%20desk%20setup%20warm%20studio%20lighting%20photorealistic?width=1400&height=650&nologo=true&seed=101',
+        badge: 'South Asia’s Creative & Tech Hub',
+        title: 'Hire Vetted AI, Video & Design Experts Across South Asia',
+        subtitle: 'Collaborate seamlessly across Bangladesh, India, Nepal, Pakistan, Bhutan & Sri Lanka with local currency escrow.'
+      },
+      {
+        id: 2,
+        image: 'https://image.pollinations.ai/prompt/lifestyle%20shot%20of%20a%20young%20south%20asian%20girl%20sitting%20outdoors%20with%20a%20laptop%20resting%20on%20her%20knees%20hair%20blowing%20in%20the%20wind%20golden%20hour%20natural%20light?width=1400&height=650&nologo=true&seed=202',
+        badge: 'Borderless Remote Freedom',
+        title: 'Work From Anywhere, Get Paid in Your Local Wallet',
+        subtitle: 'Win high-value regional and global contracts with instant payouts via bKash, UPI, JazzCash, eSewa & more.'
+      },
+      {
+        id: 3,
+        image: 'https://image.pollinations.ai/prompt/editorial%20portrait%20of%20a%20glamorous%20south%20asian%20bollywood%20style%20actress%20working%20on%20a%20sleek%20modern%20laptop%20in%20a%20modern%20luxury%20studio%20soft%20cinematic%20lighting?width=1400&height=650&nologo=true&seed=303',
+        badge: 'Enterprise & Creator Studios',
+        title: 'Scale Brand Storytelling with Top-Tier Media Talent',
+        subtitle: 'From cinema-grade video editors to AI brand campaigns—find verified specialists ready to start today.'
+      }
+    ];
+
+    const SEED_TALENT = [
+      {
+        id: 't1',
+        name: 'Ayaan Rahman',
+        title: 'Senior AI Workflow Engineer & ComfyUI Artist',
+        city: 'Dhaka',
+        country: 'BD',
+        category: 'ai',
+        hourlyUsd: 28,
+        rating: 4.98,
+        reviews: 64,
+        avatar: 'https://image.pollinations.ai/prompt/headshot%20portrait%20of%20smiling%20young%20bangladeshi%20male%20software%20creator%20modern%20office%20soft%20lighting?width=400&height=400&nologo=true&seed=11',
+        skills: ['ComfyUI', 'Flux / Midjourney', 'Python AI Agents'],
+        bio: 'Helping South Asian e-commerce brands and agencies automate product photography and generative video pipelines.'
+      },
+      {
+        id: 't2',
+        name: 'Ananya Sharma',
+        title: 'Commercial Video Editor & Retention Specialist',
+        city: 'Mumbai',
+        country: 'IN',
+        category: 'video',
+        hourlyUsd: 32,
+        rating: 4.95,
+        reviews: 92,
+        avatar: 'https://image.pollinations.ai/prompt/professional%20portrait%20of%20confident%20indian%20female%20video%20editor%20creative%20studio%20warm%20lighting?width=400&height=400&nologo=true&seed=22',
+        skills: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+        bio: 'Edited 300+ high-retention YouTube documentaries and brand commercials for creators across India, UAE, and UK.'
+      },
+      {
+        id: 't3',
+        name: 'Aarav Gurung',
+        title: 'Full-Stack UI/UX & Design Systems Lead',
+        city: 'Kathmandu',
+        country: 'NP',
+        category: 'design',
+        hourlyUsd: 24,
+        rating: 4.92,
+        reviews: 48,
+        avatar: 'https://image.pollinations.ai/prompt/portrait%20of%20friendly%20nepali%20male%20ui%20ux%20designer%20with%20glasses%20clean%20minimal%20background?width=400&height=400&nologo=true&seed=33',
+        skills: ['Figma', 'Design Systems', 'Webflow'],
+        bio: 'Crafting clean, accessible fintech and SaaS interfaces tailored for emerging South Asian mobile-first users.'
+      },
+      {
+        id: 't4',
+        name: 'Zoya Tariq',
+        title: 'Social Media Strategist & Performance Marketer',
+        city: 'Lahore',
+        country: 'PK',
+        category: 'social',
+        hourlyUsd: 22,
+        rating: 4.97,
+        reviews: 71,
+        avatar: 'https://image.pollinations.ai/prompt/editorial%20headshot%20of%20pakistani%20female%20digital%20marketer%20modern%20workspace%20natural%20light?width=400&height=400&nologo=true&seed=44',
+        skills: ['Meta Ads', 'TikTok Growth', 'Content Strategy'],
+        bio: 'Scaled D2C fashion and lifestyle brands across Pakistan and GCC with 4.2x average ROAS.'
+      },
+      {
+        id: 't5',
+        name: 'Kavindi Perera',
+        title: 'Next.js & Shopify E-Commerce Developer',
+        city: 'Colombo',
+        country: 'LK',
+        category: 'dev',
+        hourlyUsd: 30,
+        rating: 4.94,
+        reviews: 53,
+        avatar: 'https://image.pollinations.ai/prompt/portrait%20of%20sri%20lankan%20female%20full%20stack%20developer%20smiling%20bright%20studio%20lighting?width=400&height=400&nologo=true&seed=55',
+        skills: ['Next.js', 'Shopify Plus', 'Tailwind CSS'],
+        bio: 'Building ultra-fast headless storefronts with regional payment gateway integrations.'
+      },
+      {
+        id: 't6',
+        name: 'Tenzin Dorji',
+        title: 'Brand Storyteller, SEO & Multilingual Copywriter',
+        city: 'Thimphu',
+        country: 'BT',
+        category: 'writing',
+        hourlyUsd: 20,
+        rating: 4.90,
+        reviews: 31,
+        avatar: 'https://image.pollinations.ai/prompt/portrait%20of%20bhutanese%20male%20writer%20and%20content%20strategist%20warm%20natural%20light?width=400&height=400&nologo=true&seed=66',
+        skills: ['SEO Copywriting', 'Tourism & Hospitality', 'Brand Voice'],
+        bio: 'Helping eco-tourism, wellness, and tech startups craft authentic stories that rank organically.'
+      }
+    ];
+
+    const SEED_JOBS = [
+      {
+        id: 'j1',
+        title: 'AI Product Lookbook & Virtual Model Generation for Apparel Brand',
+        category: 'ai',
+        country: 'BD',
+        budgetType: 'Fixed',
+        budgetUsd: 320,
+        postedAgo: '2 hours ago',
+        verified: true,
+        proposalsCount: 7,
+        skills: ['ComfyUI', 'Flux', 'Fashion Retouching'],
+        description: 'Looking for an AI specialist to generate 40 studio-grade South Asian model lookbook images for our upcoming festive collection.'
+      },
+      {
+        id: 'j2',
+        title: 'YouTube Documentary Video Editor (15–20 Min Episodes)',
+        category: 'video',
+        country: 'IN',
+        budgetType: 'Fixed',
+        budgetUsd: 450,
+        postedAgo: '4 hours ago',
+        verified: true,
+        proposalsCount: 12,
+        skills: ['Premiere Pro', 'After Effects', 'Motion Graphics'],
+        description: 'Seeking a storyteller editor familiar with Vox/MagnatesMedia pacing, map animations, and crisp sound design.'
+      },
+      {
+        id: 'j3',
+        title: 'Instagram Reels & TikTok Growth Manager for Fintech App',
+        category: 'social',
+        country: 'NP',
+        budgetType: 'Hourly',
+        budgetUsd: 18,
+        postedAgo: '6 hours ago',
+        verified: true,
+        proposalsCount: 5,
+        skills: ['Reels Strategy', 'Influencer Outreach', 'Analytics'],
+        description: 'Manage daily short-form educational finance reels and coordinate micro-creators across Kathmandu and Pokhara.'
+      },
+      {
+        id: 'j4',
+        title: 'Mobile App UI/UX Redesign for Digital Wallet & Remittance',
+        category: 'design',
+        country: 'PK',
+        budgetType: 'Fixed',
+        budgetUsd: 600,
+        postedAgo: '1 day ago',
+        verified: true,
+        proposalsCount: 9,
+        skills: ['Figma', 'Mobile UI', 'Prototyping'],
+        description: 'Redesign our consumer wallet onboarding and peer-to-peer transfer flow with clear Urdu/English typography.'
+      },
+      {
+        id: 'j5',
+        title: 'Boutique Resort Booking Website with Multi-Currency Checkout',
+        category: 'dev',
+        country: 'BT',
+        budgetType: 'Fixed',
+        budgetUsd: 850,
+        postedAgo: '1 day ago',
+        verified: true,
+        proposalsCount: 4,
+        skills: ['React', 'Tailwind CSS', 'Booking API'],
+        description: 'Build a responsive showcase and direct reservation website for our eco-lodge in Paro Valley.'
+      },
+      {
+        id: 'j6',
+        title: 'Technical SEO & Content Cluster Strategy for SaaS Startup',
+        category: 'seo',
+        country: 'LK',
+        budgetType: 'Hourly',
+        budgetUsd: 25,
+        postedAgo: '2 days ago',
+        verified: true,
+        proposalsCount: 6,
+        skills: ['Ahrefs', 'Technical SEO', 'B2B SaaS'],
+        description: 'Audit our existing 120 pages and create a 90-day programmatic SEO roadmap targeting APAC and South Asia.'
+      }
+    ];
+
+    const DEFAULT_USER_PROFILE = {
+      name: 'Nadia Chowdhury',
+      title: 'AI Creative Director & Brand Designer',
+      country: 'BD',
+      hourlyUsd: 26,
+      category: 'ai',
+      skills: 'Midjourney, ComfyUI, Figma, Brand Identity, Motion Design',
+      bio: 'Multidisciplinary designer and generative AI specialist based in Dhaka, helping startups across South Asia launch standout visual identities.',
+      portfolio: [
+        {
+          id: 'p1',
+          title: 'South Asian Fintech Mobile UI Kit',
+          category: 'Graphic & UI/UX Design',
+          url: 'https://dribbble.com',
+          description: 'Complete 45-screen mobile banking and micro-savings UI system designed for regional wallet users.',
+          image: 'https://image.pollinations.ai/prompt/modern%20fintech%20mobile%20app%20ui%20ux%20design%20mockup%20emerald%20and%20gold%20theme%20clean%20studio%20presentation?width=800&height=550&nologo=true&seed=701'
+        },
+        {
+          id: 'p2',
+          title: 'Generative AI Festive Campaign Visuals',
+          category: 'AI Services & Prompting',
+          url: 'https://behance.net',
+          description: 'Custom-trained LoRA and ComfyUI editorial campaign created for a luxury textile house.',
+          image: 'https://image.pollinations.ai/prompt/vibrant%20south%20asian%20luxury%20textile%20and%20fashion%20editorial%20art%20direction%20warm%20cinematic%20lighting?width=800&height=550&nologo=true&seed=702'
+        },
+        {
+          id: 'p3',
+          title: 'Tech Creator YouTube Thumbnail & Motion Pack',
+          category: 'Video Editing & Reels',
+          url: 'https://youtube.com',
+          description: 'High-CTR thumbnail templates and lower-third motion graphics increasing average CTR by 4.8%.',
+          image: 'https://image.pollinations.ai/prompt/video%20editing%20timeline%20and%20creative%20color%20grading%20workspace%20dual%20monitor%20aesthetic?width=800&height=550&nologo=true&seed=703'
+        }
+      ]
+    };
+
+    const DEFAULT_PROPOSALS = [
+      {
+        id: 'prop-101',
+        jobId: 'j1',
+        jobTitle: 'AI Product Lookbook & Virtual Model Generation for Apparel Brand',
+        freelancerName: 'Nadia Chowdhury',
+        freelancerCountry: 'BD',
+        bidUsd: 300,
+        payoutMethod: 'bKash (BD)',
+        coverLetter: 'I have produced 12+ AI lookbooks for Dhaka and Mumbai fashion labels using custom ControlNet workflows.',
+        status: 'Shortlisted',
+        submittedAt: '1 hour ago'
+      },
+      {
+        id: 'prop-102',
+        jobId: 'j4',
+        jobTitle: 'Mobile App UI/UX Redesign for Digital Wallet & Remittance',
+        freelancerName: 'Aarav Gurung',
+        freelancerCountry: 'NP',
+        bidUsd: 580,
+        payoutMethod: 'eSewa (NP)',
+        coverLetter: 'Experienced in designing bilingual fintech apps with high conversion and accessible contrast.',
+        status: 'Pending Review',
+        submittedAt: '3 hours ago'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CURRENCY: 'sa_mkt_currency_v1',
+      ROLE: 'sa_mkt_role_v1',
+      JOBS: 'sa_mkt_jobs_v1',
+      PROFILE: 'sa_mkt_profile_v1',
+      PROPOSALS: 'sa_mkt_proposals_v1',
+      SAVED_JOBS: 'sa_mkt_saved_jobs_v1'
+    };
+
+    let state = {
+      route: 'home',
+      currency: localStorage.getItem(STORAGE_KEYS.CURRENCY) || 'USD',
+      role: localStorage.getItem(STORAGE_KEYS.ROLE) || 'freelancer',
+      jobs: JSON.parse(localStorage.getItem(STORAGE_KEYS.JOBS)) || SEED_JOBS,
+      talent: SEED_TALENT,
+      profile: JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE)) || DEFAULT_USER_PROFILE,
+      proposals: JSON.parse(localStorage.getItem(STORAGE_KEYS.PROPOSALS)) || DEFAULT_PROPOSALS,
+      savedJobs: JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED_JOBS)) || ['j2'],
+      // Filter states
+      jobFilters: {
+        search: '',
+        category: 'all',
+        country: 'all',
+        budgetType: 'all',
+        maxBudgetUsd: 1000
+      },
+      talentFilters: {
+        search: '',
+        category: 'all',
+        country: 'all',
+        sortBy: 'rating'
+      },
+      // Hero Carousel state
+      currentSlide: 0,
+      slideInterval: null
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.CURRENCY, state.currency);
+      localStorage.setItem(STORAGE_KEYS.ROLE, state.role);
+      localStorage.setItem(STORAGE_KEYS.JOBS, JSON.stringify(state.jobs));
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+      localStorage.setItem(STORAGE_KEYS.PROPOSALS, JSON.stringify(state.proposals));
+      localStorage.setItem(STORAGE_KEYS.SAVED_JOBS, JSON.stringify(state.savedJobs));
+    }
+
+    // =========================================================================
+    // 3. CURRENCY & FORMATTING HELPERS
+    // =========================================================================
+    function formatMoney(usdAmount, includeUnit = '') {
+      const curr = CURRENCIES[state.currency] || CURRENCIES.USD;
+      const converted = Math.round(usdAmount * curr.rate);
+      return `${curr.symbol}${converted.toLocaleString()}${includeUnit}`;
+    }
+
+    function changeCurrency(newCurrency) {
+      state.currency = newCurrency;
+      saveState();
+      document.getElementById('currency-selector').value = newCurrency;
+      renderCurrentRoute();
+      showToast(`Currency updated to ${CURRENCIES[newCurrency].label}`);
+    }
+
+    function setRole(newRole) {
+      state.role = newRole;
+      saveState();
+      syncHeaderUI();
+      if (state.route === 'workspace') {
+        renderCurrentRoute();
+      }
+      showToast(`Switched to ${newRole === 'buyer' ? 'Buyer (Hiring)' : 'Freelancer'} mode`);
+    }
+
+    function syncHeaderUI() {
+      document.getElementById('currency-selector').value = state.currency;
+
+      const isFreelancer = state.role === 'freelancer';
+      const activeClasses = ['bg-brand-700', 'text-white', 'shadow-xs'];
+      const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+
+      const fBtn = document.getElementById('role-btn-freelancer');
+      const bBtn = document.getElementById('role-btn-buyer');
+      const mfBtn = document.getElementById('mobile-role-freelancer');
+      const mbBtn = document.getElementById('mobile-role-buyer');
+
+      [fBtn, mfBtn].forEach(el => {
+        if (!el) return;
+        el.classList.remove(...activeClasses, ...inactiveClasses);
+        el.classList.add(...(isFreelancer ? activeClasses : inactiveClasses));
+      });
+      [bBtn, mbBtn].forEach(el => {
+        if (!el) return;
+        el.classList.remove(...activeClasses, ...inactiveClasses);
+        el.classList.add(...(!isFreelancer ? activeClasses : inactiveClasses));
+      });
+
+      const headerCta = document.getElementById('header-primary-cta');
+      if (headerCta) {
+        headerCta.textContent = isFreelancer ? 'Browse Open Jobs' : '+ Post a Job';
+      }
+
+      document.getElementById('nav-workspace-badge').textContent = state.proposals.length;
+
+      // Highlight active nav route
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.route === state.route;
+        btn.classList.toggle('bg-brand-50', isActive);
+        btn.classList.toggle('text-brand-700', isActive);
+      });
+    }
+
+    function handleHeaderCTA() {
+      if (state.role === 'freelancer') {
+        navigate('jobs');
+      } else {
+        openPostJobDrawer();
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 fade-in';
+      toast.innerHTML = `<span class="text-brand-400">✓</span> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 4. ROUTING & NAVIGATION
+    // =========================================================================
+    function navigate(route) {
+      state.route = route;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncHeaderUI();
+      renderCurrentRoute();
+    }
+
+    function renderCurrentRoute() {
+      stopSliderAutoplay();
+      const root = document.getElementById('app-root');
+      switch (state.route) {
+        case 'home':
+          root.innerHTML = renderHomePage();
+          initSlider();
+          break;
+        case 'jobs':
+          root.innerHTML = renderJobsPage();
+          break;
+        case 'talent':
+          root.innerHTML = renderTalentPage();
+          break;
+        case 'profile':
+          root.innerHTML = renderProfilePage();
+          break;
+        case 'workspace':
+          root.innerHTML = renderWorkspacePage();
+          break;
+        default:
+          root.innerHTML = renderHomePage();
+          initSlider();
+      }
+    }
+
+    // =========================================================================
+    // 5. PAGE 1: HOMEPAGE (HERO SLIDER, CATEGORIES, REGIONAL TRUST STRIP)
+    // =========================================================================
+    function renderHomePage() {
+      return `
+        <div class="fade-in">
+          <!-- Hero Image Carousel -->
+          <section class="relative bg-slate-900 overflow-hidden" id="hero-carousel"
+            ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)">
+            <div class="relative h-[470px] sm:h-[520px] lg:h-[560px] w-full">
+              ${HERO_SLIDES.map((slide, idx) => `
+                <div class="carousel-slide absolute inset-0 ${idx === state.currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}" data-slide="${idx}">
+                  <img src="${slide.image}" alt="${slide.title}"
+                    onerror="this.src='https://placehold.co/1400x650/0f766e/ffffff?text=South+Asia+Marketplace'"
+                    class="w-full h-full object-cover object-center" />
+                  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-slate-900/30"></div>
+                </div>
+              `).join('')}
+
+              <!-- Overlay Hero Content & Search Bar -->
+              <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+                <div class="max-w-2xl space-y-4 sm:space-y-5">
+                  <span id="hero-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-500/20 border border-saffron-400/40 text-saffron-300 text-xs font-bold uppercase tracking-wider backdrop-blur-xs">
+                    ✨ ${HERO_SLIDES[state.currentSlide].badge}
+                  </span>
+                  <h1 id="hero-title" class="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white leading-tight">
+                    ${HERO_SLIDES[state.currentSlide].title}
+                  </h1>
+                  <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+                    ${HERO_SLIDES[state.currentSlide].subtitle}
+                  </p>
+
+                  <!-- Hero Overlay Search Bar -->
+                  <form onsubmit="handleHeroSearch(event)" class="pt-2">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center bg-white p-1.5 rounded-2xl shadow-2xl border border-white/20 gap-2">
+                      <div class="flex items-center flex-grow px-3">
+                        <span class="text-slate-400 mr-2">🔍</span>
+                        <input type="text" id="hero-search-input"
+                          placeholder="Search AI, Video Editing, Design, Social Media..."
+                          class="w-full py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none" />
+                      </div>
+                      <select id="hero-search-target" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 focus:outline-none">
+                        <option value="talent">Find Talent</option>
+                        <option value="jobs">Find Jobs</option>
+                      </select>
+                      <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-md transition">
+                        Search
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Popular Quick Tags -->
+                  <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-300">
+                    <span class="font-semibold text-slate-400">Popular:</span>
+                    <button onclick="quickHeroTag('AI')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-xs transition">🤖 AI Prompts</button>
+                    <button onclick="quickHeroTag('Video')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-xs transition">🎬 Reels Editing</button>
+                    <button onclick="quickHeroTag('Figma')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-xs transition">🎨 UI/UX Design</button>
+                    <button onclick="quickHeroTag('Social')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-xs transition">📱 Meta Ads</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Carousel Controls (Prev/Next + Dots) -->
+              <button onclick="prevSlide()" aria-label="Previous Slide"
+                class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center backdrop-blur-md transition">
+                ‹
+              </button>
+              <button onclick="nextSlide()" aria-label="Next Slide"
+                class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center backdrop-blur-md transition">
+                ›
+              </button>
+
+              <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+                ${HERO_SLIDES.map((_, idx) => `
+                  <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"
+                    class="hero-dot h-2.5 rounded-full transition-all ${idx === state.currentSlide ? 'w-8 bg-saffron-400' : 'w-2.5 bg-white/50 hover:bg-white/80'}"></button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Regional Trust & Payment Strip (All 6 South Asian Nations) -->
+          <section class="bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Unified South Asian Payments & Escrow</p>
+                  <p class="text-sm text-slate-600">Click any country to filter verified local talent & projects:</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  ${Object.values(COUNTRIES).map(c => `
+                    <button onclick="filterTalentByCountry('${c.code}')"
+                      class="flex flex-col items-start p-2.5 rounded-xl border border-slate-200 hover:border-brand-600 hover:bg-brand-50/50 transition text-left group">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-base">${c.flag}</span>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-brand-700">${c.name}</span>
+                      </div>
+                      <span class="text-[11px] text-slate-500 mt-1 truncate w-full">${c.payments.slice(0, 2).join(' • ')}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8-Category Grid -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Explore Disciplines</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 mt-1">
+                  Hire by Specialized Category
+                </h2>
+              </div>
+              <button onclick="navigate('talent')" class="text-sm font-bold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+                View Full Directory →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${CATEGORIES.map(cat => `
+                <div onclick="filterTalentByCategory('${cat.id}')"
+                  class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-500 transition group flex flex-col justify-between">
+                  <div>
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 group-hover:bg-brand-700 group-hover:text-white flex items-center justify-center text-2xl transition mb-4">
+                      ${cat.icon}
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-brand-700 transition">
+                      ${cat.name}
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                      ${cat.desc}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-brand-700">${cat.count}</span>
+                    <span class="text-slate-400 group-hover:translate-x-1 transition-transform">Explore →</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Featured Talent & Latest Jobs Preview Split -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Top Rated South Asian Freelancers -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+                <div class="flex items-center justify-between mb-5">
+                  <h3 class="font-display font-bold text-lg text-slate-900">Top-Rated Regional Talent</h3>
+                  <button onclick="navigate('talent')" class="text-xs font-bold text-brand-700 hover:underline">See All</button>
+                </div>
+                <div class="space-y-3.5">
+                  ${state.talent.slice(0, 3).map(t => {
+                    const c = COUNTRIES[t.country];
+                    return `
+                      <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-slate-50 transition gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <img src="${t.avatar}" alt="${t.name}"
+                            onerror="this.src='https://placehold.co/100x100/0f766e/ffffff?text=${encodeURIComponent(t.name[0])}'"
+                            class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200" />
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                              <p class="text-sm font-bold text-slate-900 truncate">${t.name}</p>
+                              <span class="text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium shrink-0">${c.flag} ${t.city}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 truncate">${t.title}</p>
+                            <div class="flex items-center gap-2 mt-1 text-xs">
+                              <span class="text-saffron-600 font-bold">★ ${t.rating}</span>
+                              <span class="text-slate-400">•</span>
+                              <span class="font-bold text-brand-700">${formatMoney(t.hourlyUsd, '/hr')}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <button onclick="openTalentModal('${t.id}')" class="px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-700 text-brand-700 hover:text-white text-xs font-bold shrink-0 transition">
+                          View
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Fresh Regional Job Postings -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+                <div class="flex items-center justify-between mb-5">
+                  <h3 class="font-display font-bold text-lg text-slate-900">Latest Client Opportunities</h3>
+                  <button onclick="navigate('jobs')" class="text-xs font-bold text-brand-700 hover:underline">Browse Jobs</button>
+                </div>
+                <div class="space-y-3.5">
+                  ${state.jobs.slice(0, 3).map(j => {
+                    const c = COUNTRIES[j.country];
+                    return `
+                      <div class="p-3.5 rounded-xl border border-slate-100 hover:border-brand-200 hover:bg-slate-50 transition">
+                        <div class="flex items-start justify-between gap-2">
+                          <h4 class="text-sm font-bold text-slate-900 line-clamp-1">${j.title}</h4>
+                          <span class="text-xs font-extrabold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg shrink-0">
+                            ${formatMoney(j.budgetUsd, j.budgetType === 'Hourly' ? '/hr' : '')}
+                          </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-500">
+                          <span>${c.flag} ${c.name}</span>
+                          <span>•</span>
+                          <span>${j.budgetType}</span>
+                          <span>•</span>
+                          <span class="text-emerald-600 font-semibold">✓ Payment Verified</span>
+                        </div>
+                        <div class="mt-2.5 flex items-center justify-between">
+                          <div class="flex flex-wrap gap-1">
+                            ${j.skills.slice(0, 2).map(s => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">${s}</span>`).join('')}
+                          </div>
+                          <button onclick="openApplyModal('${j.id}')" class="text-xs font-bold text-brand-700 hover:text-brand-800">
+                            Apply Now →
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Slider Logic & Touch Swipe
+    let touchStartX = 0;
+    function initSlider() {
+      stopSliderAutoplay();
+      state.slideInterval = setInterval(() => {
+        nextSlide(true);
+      }, 5500);
+    }
+    function stopSliderAutoplay() {
+      if (state.slideInterval) clearInterval(state.slideInterval);
+    }
+    function updateSliderDOM() {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      if (!slides.length) return;
+
+      slides.forEach((el, idx) => {
+        if (idx === state.currentSlide) {
+          el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          el.classList.add('opacity-100', 'z-10');
+        } else {
+          el.classList.remove('opacity-100', 'z-10');
+          el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        if (idx === state.currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-white/50');
+          dot.classList.add('w-8', 'bg-saffron-400');
+        } else {
+          dot.classList.remove('w-8', 'bg-saffron-400');
+          dot.classList.add('w-2.5', 'bg-white/50');
+        }
+      });
+
+      const current = HERO_SLIDES[state.currentSlide];
+      const badge = document.getElementById('hero-badge');
+      const title = document.getElementById('hero-title');
+      const subtitle = document.getElementById('hero-subtitle');
+      if (badge) badge.textContent = `✨ ${current.badge}`;
+      if (title) title.textContent = current.title;
+      if (subtitle) subtitle.textContent = current.subtitle;
+    }
+    function nextSlide(isAuto = false) {
+      state.currentSlide = (state.currentSlide + 1) % HERO_SLIDES.length;
+      updateSliderDOM();
+      if (!isAuto) initSlider();
+    }
+    function prevSlide() {
+      state.currentSlide = (state.currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateSliderDOM();
+      initSlider();
+    }
+    function goToSlide(idx) {
+      state.currentSlide = idx;
+      updateSliderDOM();
+      initSlider();
+    }
+    function handleTouchStart(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }
+    function handleTouchEnd(e) {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        diff < 0 ? nextSlide() : prevSlide();
+      }
+    }
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('hero-search-input').value.trim();
+      const target = document.getElementById('hero-search-target').value;
+      if (target === 'jobs') {
+        state.jobFilters.search = query;
+        navigate('jobs');
+      } else {
+        state.talentFilters.search = query;
+        navigate('talent');
+      }
+    }
+    function quickHeroTag(tag) {
+      state.talentFilters.search = tag;
+      navigate('talent');
+    }
+
+    // =========================================================================
+    // 6. PAGE 2: JOB MARKETPLACE (jobs.html)
+    // =========================================================================
+    function getFilteredJobs() {
+      const f = state.jobFilters;
+      return state.jobs.filter(job => {
+        const matchesSearch = !f.search ||
+          job.title.toLowerCase().includes(f.search.toLowerCase()) ||
+          job.description.toLowerCase().includes(f.search.toLowerCase()) ||
+          job.skills.some(s => s.toLowerCase().includes(f.search.toLowerCase()));
+        const matchesCat = f.category === 'all' || job.category === f.category;
+        const matchesCountry = f.country === 'all' || job.country === f.country;
+        const matchesType = f.budgetType === 'all' || job.budgetType === f.budgetType;
+        const matchesBudget = job.budgetUsd <= f.maxBudgetUsd;
+        return matchesSearch && matchesCat && matchesCountry && matchesType && matchesBudget;
+      });
+    }
+
+    function renderJobsPage() {
+      const filtered = getFilteredJobs();
+      const f = state.jobFilters;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+          <!-- Header Banner -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900">South Asia Job Marketplace</h1>
+              <p class="text-sm text-slate-600 mt-1">Showing <strong class="text-brand-700">${filtered.length}</strong> open projects with verified local escrow</p>
+            </div>
+            <button onclick="openPostJobDrawer()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-sm transition">
+              + Post a Job
+            </button>
+          </div>
+
+          <!-- Country Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+            <button onclick="updateJobFilter('country', 'all')"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border transition ${f.country === 'all' ? 'bg-brand-700 text-white border-brand-700' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-500'}">
+              🌏 All Countries
+            </button>
+            ${Object.values(COUNTRIES).map(c => `
+              <button onclick="updateJobFilter('country', '${c.code}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 border transition ${f.country === c.code ? 'bg-brand-700 text-white border-brand-700' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-500'}">
+                ${c.flag} ${c.name}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Sidebar Filters -->
+            <aside class="lg:col-span-1 space-y-5 bg-white p-5 rounded-2xl border border-slate-200 h-fit">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">Filters</h3>
+                <button onclick="resetJobFilters()" class="text-xs font-semibold text-brand-700 hover:underline">Reset</button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Keyword Search</label>
+                <input type="text" value="${f.search}" oninput="updateJobFilter('search', this.value)"
+                  placeholder="Title, skill, tool..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Category</label>
+                <select onchange="updateJobFilter('category', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                  <option value="all" ${f.category === 'all' ? 'selected' : ''}>All Categories</option>
+                  ${CATEGORIES.map(cat => `<option value="${cat.id}" ${f.category === cat.id ? 'selected' : ''}>${cat.icon} ${cat.short}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Budget Type</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${['all', 'Fixed', 'Hourly'].map(type => `
+                    <button onclick="updateJobFilter('budgetType', '${type}')"
+                      class="py-2 rounded-lg text-xs font-bold border transition ${f.budgetType === type ? 'bg-brand-700 text-white border-brand-700' : 'bg-slate-50 text-slate-700 border-slate-200'}">
+                      ${type === 'all' ? 'All' : type}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                  <span>Max Budget</span>
+                  <span class="text-brand-700">${formatMoney(f.maxBudgetUsd)}</span>
+                </div>
+                <input type="range" min="20" max="1500" step="20" value="${f.maxBudgetUsd}"
+                  oninput="updateJobFilter('maxBudgetUsd', Number(this.value))"
+                  class="w-full accent-brand-700 cursor-pointer" />
+              </div>
+            </aside>
+
+            <!-- Live Job Feed -->
+            <div class="lg:col-span-3 space-y-4">
+              ${filtered.length === 0 ? `
+                <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                  <p class="text-3xl mb-2">🔍</p>
+                  <h3 class="font-display font-bold text-lg text-slate-900">No matching jobs found</h3>
+                  <p class="text-sm text-slate-500 mt-1">Try adjusting your country pills, budget slider, or search terms.</p>
+                  <button onclick="resetJobFilters()" class="mt-4 px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">Clear All Filters</button>
+                </div>
+              ` : filtered.map(job => {
+                const country = COUNTRIES[job.country] || COUNTRIES.BD;
+                const catObj = CATEGORIES.find(c => c.id === job.category);
+                const isSaved = state.savedJobs.includes(job.id);
+                return `
+                  <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-brand-500 shadow-xs transition">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                          <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold">${catObj ? catObj.icon + ' ' + catObj.short : 'Project'}</span>
+                          <span class="text-slate-400">•</span>
+                          <span class="text-slate-500">Posted ${job.postedAgo}</span>
+                        </div>
+                        <h2 class="text-lg font-display font-bold text-slate-900">${job.title}</h2>
+                      </div>
+                      <div class="sm:text-right shrink-0">
+                        <div class="text-lg font-display font-extrabold text-brand-700">
+                          ${formatMoney(job.budgetUsd, job.budgetType === 'Hourly' ? '/hr' : '')}
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">${job.budgetType} Budget</span>
+                      </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">${job.description}</p>
+
+                    <div class="flex flex-wrap gap-1.5 mt-4">
+                      ${job.skills.map(skill => `
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${skill}</span>
+                      `).join('')}
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                        <span class="font-bold text-slate-800">${country.flag} ${country.name}</span>
+                        <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-semibold">
+                          ✓ Escrow Verified (${country.payments[0]})
+                        </span>
+                        <span>Proposals: <strong>${job.proposalsCount}</strong></span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <button onclick="toggleSaveJob('${job.id}')"
+                          class="px-3.5 py-2 rounded-xl border text-xs font-bold transition ${isSaved ? 'bg-saffron-50 border-saffron-400 text-saffron-600' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                          ${isSaved ? '★ Saved' : '☆ Save'}
+                        </button>
+                        <button onclick="openApplyModal('${job.id}')"
+                          class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition">
+                          Submit Proposal
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateJobFilter(key, val) {
+      state.jobFilters[key] = val;
+      renderCurrentRoute();
+    }
+    function resetJobFilters() {
+      state.jobFilters = { search: '', category: 'all', country: 'all', budgetType: 'all', maxBudgetUsd: 1000 };
+      renderCurrentRoute();
+    }
+    function toggleSaveJob(jobId) {
+      if (state.savedJobs.includes(jobId)) {
+        state.savedJobs = state.savedJobs.filter(id => id !== jobId);
+        showToast('Removed from saved jobs');
+      } else {
+        state.savedJobs.push(jobId);
+        showToast('Job saved to your Workspace');
+      }
+      saveState();
+      renderCurrentRoute();
+    }
+
+    // Post a Job Drawer Actions
+    function openPostJobDrawer() {
+      document.getElementById('post-job-drawer').classList.remove('hidden');
+    }
+    function closePostJobDrawer() {
+      document.getElementById('post-job-drawer').classList.add('hidden');
+    }
+    function submitNewJob(e) {
+      e.preventDefault();
+      const title = document.getElementById('job-input-title').value.trim();
+      const category = document.getElementById('job-input-category').value;
+      const country = document.getElementById('job-input-country').value;
+      const budgetType = document.getElementById('job-input-type').value;
+      const budgetUsd = Number(document.getElementById('job-input-budget').value);
+      const skills = document.getElementById('job-input-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById('job-input-desc').value.trim();
+
+      const newJob = {
+        id: 'j-' + Date.now(),
+        title,
+        category,
+        country,
+        budgetType,
+        budgetUsd,
+        postedAgo: 'Just now',
+        verified: true,
+        proposalsCount: 0,
+        skills: skills.length ? skills : ['General'],
+        description
+      };
+
+      state.jobs.unshift(newJob);
+      saveState();
+      closePostJobDrawer();
+      e.target.reset();
+      navigate('jobs');
+      showToast('New job published live to the marketplace!');
+    }
+
+    // Apply Modal Actions
+    function openApplyModal(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      document.getElementById('apply-job-id').value = job.id;
+      document.getElementById('apply-job-title').textContent = job.title;
+      document.getElementById('apply-job-budget').textContent = `Client Budget: ${formatMoney(job.budgetUsd, job.budgetType === 'Hourly' ? '/hr' : '')} (${job.budgetType})`;
+      document.getElementById('apply-bid-usd').value = job.budgetUsd;
+      document.getElementById('apply-modal').classList.remove('hidden');
+    }
+    function closeApplyModal() {
+      document.getElementById('apply-modal').classList.add('hidden');
+    }
+    function submitProposal(e) {
+      e.preventDefault();
+      const jobId = document.getElementById('apply-job-id').value;
+      const job = state.jobs.find(j => j.id === jobId);
+      const bidUsd = Number(document.getElementById('apply-bid-usd').value);
+      const payoutMethod = document.getElementById('apply-payout-method').value;
+      const coverLetter = document.getElementById('apply-cover-letter').value.trim();
+
+      if (job) job.proposalsCount += 1;
+
+      state.proposals.unshift({
+        id: 'prop-' + Date.now(),
+        jobId,
+        jobTitle: job ? job.title : 'Marketplace Project',
+        freelancerName: state.profile.name,
+        freelancerCountry: state.profile.country,
+        bidUsd,
+        payoutMethod,
+        coverLetter,
+        status: 'Submitted',
+        submittedAt: 'Just now'
+      });
+
+      saveState();
+      syncHeaderUI();
+      closeApplyModal();
+      e.target.reset();
+      showToast('Proposal submitted! Track it in Workspace.');
+      if (state.route === 'jobs') renderCurrentRoute();
+    }
+
+    // =========================================================================
+    // 7. PAGE 3: FREELANCER DIRECTORY BY CATEGORY (talent.html)
+    // =========================================================================
+    function filterTalentByCategory(catId) {
+      state.talentFilters.category = catId;
+      navigate('talent');
+    }
+    function filterTalentByCountry(countryCode) {
+      state.talentFilters.country = countryCode;
+      navigate('talent');
+    }
+
+    function getFilteredTalent() {
+      const f = state.talentFilters;
+      let list = state.talent.filter(t => {
+        const matchesSearch = !f.search ||
+          t.name.toLowerCase().includes(f.search.toLowerCase()) ||
+          t.title.toLowerCase().includes(f.search.toLowerCase()) ||
+          t.city.toLowerCase().includes(f.search.toLowerCase()) ||
+          t.skills.some(s => s.toLowerCase().includes(f.search.toLowerCase()));
+        const matchesCat = f.category === 'all' || t.category === f.category;
+        const matchesCountry = f.country === 'all' || t.country === f.country;
+        return matchesSearch && matchesCat && matchesCountry;
+      });
+
+      if (f.sortBy === 'rate-asc') list.sort((a, b) => a.hourlyUsd - b.hourlyUsd);
+      if (f.sortBy === 'rate-desc') list.sort((a, b) => b.hourlyUsd - a.hourlyUsd);
+      if (f.sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+
+    function renderTalentPage() {
+      const f = state.talentFilters;
+      const filtered = getFilteredTalent();
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900">South Asia Freelancer Directory</h1>
+            <p class="text-sm text-slate-600 mt-1">Discover vetted specialists across 6 countries with transparent local hourly rates</p>
+          </div>
+
+          <!-- Horizontal Scrollable Category Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+            <button onclick="updateTalentFilter('category', 'all')"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border transition ${f.category === 'all' ? 'bg-brand-700 text-white border-brand-700 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-500'}">
+              All Specialists
+            </button>
+            ${CATEGORIES.map(cat => `
+              <button onclick="updateTalentFilter('category', '${cat.id}')"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 border transition ${f.category === cat.id ? 'bg-brand-700 text-white border-brand-700 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-500'}">
+                ${cat.icon} ${cat.short}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Search, Country & Sort Bar -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5">
+              <input type="text" value="${f.search}" oninput="updateTalentFilter('search', this.value)"
+                placeholder="Search by name, city (Dhaka, Mumbai...), or skill..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+            </div>
+            <div class="md:col-span-4">
+              <select onchange="updateTalentFilter('country', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                <option value="all" ${f.country === 'all' ? 'selected' : ''}>🌏 All South Asian Countries</option>
+                ${Object.values(COUNTRIES).map(c => `<option value="${c.code}" ${f.country === c.code ? 'selected' : ''}>${c.flag} ${c.name}</option>`).join('')}
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <select onchange="updateTalentFilter('sortBy', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                <option value="rating" ${f.sortBy === 'rating' ? 'selected' : ''}>Sort: Highest Rated</option>
+                <option value="rate-asc" ${f.sortBy === 'rate-asc' ? 'selected' : ''}>Rate: Low to High</option>
+                <option value="rate-desc" ${f.sortBy === 'rate-desc' ? 'selected' : ''}>Rate: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Talent Cards Grid -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+              <p class="text-3xl mb-2">🧑‍💻</p>
+              <h3 class="font-display font-bold text-lg text-slate-900">No freelancers match your filter</h3>
+              <button onclick="resetTalentFilters()" class="mt-4 px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">Reset Filters</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map(t => {
+                const c = COUNTRIES[t.country] || COUNTRIES.BD;
+                return `
+                  <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-start gap-4">
+                        <img src="${t.avatar}" alt="${t.name}"
+                          onerror="this.src='https://placehold.co/120x120/0f766e/ffffff?text=${encodeURIComponent(t.name[0])}'"
+                          class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0" />
+                        <div class="min-w-0">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">
+                            ${c.flag} ${t.city}, ${t.country}
+                          </span>
+                          <h3 class="font-display font-bold text-lg text-slate-900 mt-1 truncate">${t.name}</h3>
+                          <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${t.title}</p>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between mt-4 py-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div>
+                          <span class="text-[11px] text-slate-500 block">Hourly Rate</span>
+                          <span class="text-sm font-display font-extrabold text-brand-700">${formatMoney(t.hourlyUsd, '/hr')}</span>
+                        </div>
+                        <div class="text-right">
+                          <span class="text-[11px] text-slate-500 block">Client Rating</span>
+                          <span class="text-sm font-bold text-saffron-600">★ ${t.rating} <span class="text-slate-400 font-normal">(${t.reviews})</span></span>
+                        </div>
+                      </div>
+
+                      <p class="text-xs text-slate-600 mt-3.5 leading-relaxed line-clamp-2">${t.bio}</p>
+
+                      <div class="flex flex-wrap gap-1.5 mt-3.5">
+                        ${t.skills.slice(0, 3).map(s => `
+                          <span class="px-2.5 py-1 rounded-lg bg-brand-50/70 text-brand-800 text-[11px] font-semibold">${s}</span>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100">
+                      <button onclick="openTalentModal('${t.id}')"
+                        class="py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-bold transition">
+                        View Profile
+                      </button>
+                      <button onclick="hireTalentDirect('${t.id}')"
+                        class="py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition">
+                        Hire Now
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function updateTalentFilter(key, val) {
+      state.talentFilters[key] = val;
+      renderCurrentRoute();
+    }
+    function resetTalentFilters() {
+      state.talentFilters = { search: '', category: 'all', country: 'all', sortBy: 'rating' };
+      renderCurrentRoute();
+    }
+    function openTalentModal(talentId) {
+      const t = state.talent.find(item => item.id === talentId);
+      if (!t) return;
+      const c = COUNTRIES[t.country] || COUNTRIES.BD;
+      const modal = document.getElementById('talent-modal');
+      const box = document.getElementById('talent-modal-content');
+      box.innerHTML = `
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="${t.avatar}" alt="${t.name}" class="w-20 h-20 rounded-2xl object-cover border border-slate-200" />
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-xs font-bold">${c.flag} ${t.city}, ${c.name}</span>
+                <h3 class="text-xl font-display font-extrabold text-slate-900 mt-1">${t.name}</h3>
+                <p class="text-sm text-slate-600">${t.title}</p>
+              </div>
+            </div>
+            <button onclick="closeTalentModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 my-5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div>
+              <span class="text-xs text-slate-500 block">Rate</span>
+              <span class="font-display font-extrabold text-brand-700">${formatMoney(t.hourlyUsd, '/hr')}</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">Rating</span>
+              <span class="font-bold text-saffron-600">★ ${t.rating} (${t.reviews})</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">Payout Rail</span>
+              <span class="font-bold text-slate-800 text-xs">${c.payments[0]}</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${t.bio}</p>
+          <div class="mt-4">
+            <p class="text-xs font-bold uppercase text-slate-500 mb-2">Verified Skills</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${t.skills.map(s => `<span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end gap-3">
+            <button onclick="closeTalentModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">Close</button>
+            <button onclick="closeTalentModal(); hireTalentDirect('${t.id}')" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">
+              Send Direct Offer (${formatMoney(t.hourlyUsd, '/hr')})
+            </button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+    function closeTalentModal() {
+      document.getElementById('talent-modal').classList.add('hidden');
+    }
+    function hireTalentDirect(talentId) {
+      const t = state.talent.find(item => item.id === talentId);
+      if (!t) return;
+      state.proposals.unshift({
+        id: 'prop-' + Date.now(),
+        jobId: 'direct',
+        jobTitle: `Direct Engagement: ${t.title}`,
+        freelancerName: t.name,
+        freelancerCountry: t.country,
+        bidUsd: t.hourlyUsd * 10,
+        payoutMethod: COUNTRIES[t.country].payments[0],
+        coverLetter: 'Direct invitation sent from South Asia Talent Directory.',
+        status: 'Shortlisted',
+        submittedAt: 'Just now'
+      });
+      saveState();
+      syncHeaderUI();
+      setRole('buyer');
+      navigate('workspace');
+      showToast(`Direct hire offer created for ${t.name}!`);
+    }
+
+    // =========================================================================
+    // 8. PAGE 4: USER PROFILE & INTERACTIVE PORTFOLIO UPLOADER (profile.html)
+    // =========================================================================
+    function renderProfilePage() {
+      const p = state.profile;
+      const country = COUNTRIES[p.country] || COUNTRIES.BD;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-8">
+          <!-- Editable Profile Header Card -->
+          <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+              <div class="flex items-center gap-4">
+                <img src="https://image.pollinations.ai/prompt/portrait%20of%20confident%20south%20asian%20female%20creative%20director%20modern%20studio%20lighting?width=200&height=200&nologo=true&seed=88"
+                  alt="${p.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-brand-600" />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h1 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900">${p.name}</h1>
+                    <span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">${country.flag} ${country.name}</span>
+                  </div>
+                  <p class="text-sm text-slate-600 mt-0.5">${p.title}</p>
+                  <p class="text-xs font-bold text-brand-700 mt-1">Display Rate: ${formatMoney(p.hourlyUsd, '/hr')} • Payout: ${country.payments.join(', ')}</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold self-start">
+                ● Available for Projects
+              </span>
+            </div>
+
+            <!-- Edit Profile Details Form -->
+            <form onsubmit="saveProfileDetails(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                <input type="text" id="prof-name" value="${p.name}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Professional Headline</label>
+                <input type="text" id="prof-title" value="${p.title}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Country</label>
+                  <select id="prof-country" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    ${Object.values(COUNTRIES).map(c => `<option value="${c.code}" ${p.country === c.code ? 'selected' : ''}>${c.flag} ${c.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Rate (USD $)</label>
+                  <input type="number" id="prof-rate" value="${p.hourlyUsd}" min="5" max="500" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Skills (comma-separated)</label>
+                <input type="text" id="prof-skills" value="${p.skills}" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Primary Category</label>
+                <select id="prof-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                  ${CATEGORIES.map(c => `<option value="${c.id}" ${p.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bio & Regional Experience</label>
+                <textarea id="prof-bio" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">${p.bio}</textarea>
+              </div>
+              <div class="md:col-span-3 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-xs transition">
+                  Save Profile Changes
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Interactive Portfolio Uploader + Gallery Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Uploader Form -->
+            <section class="lg:col-span-1 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs h-fit">
+              <h2 class="font-display font-bold text-lg text-slate-900">Add Portfolio Project</h2>
+              <p class="text-xs text-slate-500 mt-1 mb-4">Upload an image file (Base64 preview) or generate an AI sample thumbnail.</p>
+
+              <form onsubmit="addPortfolioItem(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Project Title *</label>
+                  <input type="text" id="port-title" required placeholder="e.g., E-Commerce Brand Identity"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                  <select id="port-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    ${CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Project URL</label>
+                  <input type="url" id="port-url" placeholder="https://..."
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Upload Thumbnail Image</label>
+                  <input type="file" id="port-file" accept="image/*" onchange="previewPortfolioUpload(event)"
+                    class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer" />
+                  <div id="port-preview-box" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200">
+                    <img id="port-preview-img" src="" alt="Preview" class="w-full h-32 object-cover" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Description *</label>
+                  <textarea id="port-desc" rows="2" required placeholder="Briefly explain tools used and client impact..."
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-sm transition">
+                  + Publish to Portfolio
+                </button>
+              </form>
+            </section>
+
+            <!-- Portfolio Gallery Grid -->
+            <section class="lg:col-span-2 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-slate-900">Portfolio Showcase (${p.portfolio.length})</h2>
+                <span class="text-xs text-slate-500">Click any project for lightbox preview</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${p.portfolio.map(item => `
+                  <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition group flex flex-col justify-between">
+                    <div>
+                      <div onclick="openLightbox('${item.id}')" class="relative h-44 bg-slate-100 overflow-hidden cursor-pointer">
+                        <img src="${item.image}" alt="${item.title}"
+                          onerror="this.src='https://placehold.co/800x550/0f766e/ffffff?text=Portfolio+Work'"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs">
+                          ${item.category}
+                        </span>
+                      </div>
+                      <div class="p-4">
+                        <h3 onclick="openLightbox('${item.id}')" class="font-display font-bold text-base text-slate-900 hover:text-brand-700 cursor-pointer">
+                          ${item.title}
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${item.description}</p>
+                      </div>
+                    </div>
+                    <div class="px-4 pb-4 flex items-center justify-between text-xs">
+                      <button onclick="openLightbox('${item.id}')" class="font-bold text-brand-700 hover:underline">Preview Work</button>
+                      <button onclick="deletePortfolioItem('${item.id}')" class="text-slate-400 hover:text-red-600 font-semibold">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    let uploadedPortfolioBase64 = '';
+    function previewPortfolioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedPortfolioBase64 = evt.target.result;
+        document.getElementById('port-preview-img').src = uploadedPortfolioBase64;
+        document.getElementById('port-preview-box').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileDetails(e) {
+      e.preventDefault();
+      state.profile.name = document.getElementById('prof-name').value.trim();
+      state.profile.title = document.getElementById('prof-title').value.trim();
+      state.profile.country = document.getElementById('prof-country').value;
+      state.profile.hourlyUsd = Number(document.getElementById('prof-rate').value);
+      state.profile.skills = document.getElementById('prof-skills').value.trim();
+      state.profile.category = document.getElementById('prof-category').value;
+      state.profile.bio = document.getElementById('prof-bio').value.trim();
+      saveState();
+      renderCurrentRoute();
+      showToast('Profile details saved!');
+    }
+
+    function addPortfolioItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('port-title').value.trim();
+      const category = document.getElementById('port-category').value;
+      const url = document.getElementById('port-url').value.trim() || 'https://example.com';
+      const description = document.getElementById('port-desc').value.trim();
+      const fallbackAiImg = `https://image.pollinations.ai/prompt/${encodeURIComponent(title + ' creative portfolio design showcase')}?width=800&height=550&nologo=true&seed=${Date.now() % 999}`;
+
+      state.profile.portfolio.unshift({
+        id: 'p-' + Date.now(),
+        title,
+        category,
+        url,
+        description,
+        image: uploadedPortfolioBase64 || fallbackAiImg
+      });
+
+      uploadedPortfolioBase64 = '';
+      saveState();
+      renderCurrentRoute();
+      showToast('Portfolio project added!');
+    }
+
+    function deletePortfolioItem(id) {
+      state.profile.portfolio = state.profile.portfolio.filter(p => p.id !== id);
+      saveState();
+      renderCurrentRoute();
+      showToast('Portfolio item removed');
+    }
+
+    function openLightbox(itemId) {
+      const item = state.profile.portfolio.find(p => p.id === itemId);
+      if (!item) return;
+      const box = document.getElementById('lightbox-content');
+      box.innerHTML = `
+        <div class="relative">
+          <img src="${item.image}" alt="${item.title}" class="w-full max-h-80 object-cover bg-slate-100" />
+          <button onclick="closeLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/75 text-white flex items-center justify-center">✕</button>
+        </div>
+        <div class="p-6">
+          <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-bold">${item.category}</span>
+          <h3 class="text-xl font-display font-bold text-slate-900 mt-2">${item.title}</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.description}</p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-700 hover:underline">Open External Link ↗</a>
+            <button onclick="closeLightbox()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. PAGE 5: BUYER & FREELANCER WORKSPACE DASHBOARD (workspace.html)
+    // =========================================================================
+    function renderWorkspacePage() {
+      const isFreelancer = state.role === 'freelancer';
+      const savedJobObjects = state.jobs.filter(j => state.savedJobs.includes(j.id));
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in space-y-6">
+          <!-- Workspace Header & Role Switcher -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-display font-extrabold text-slate-900">
+                ${isFreelancer ? 'Freelancer Workspace' : 'Buyer Hiring & Escrow Workspace'}
+              </h1>
+              <p class="text-sm text-slate-600 mt-0.5">
+                ${isFreelancer
+                  ? 'Track your proposals, local wallet earnings, and saved jobs.'
+                  : 'Review incoming South Asian talent proposals and fund regional milestone escrow.'}
+              </p>
+            </div>
+            <div class="flex items-center bg-slate-100 p-1.5 rounded-xl border border-slate-200 self-start">
+              <button onclick="setRole('freelancer')"
+                class="px-4 py-2 rounded-lg text-xs font-bold transition ${isFreelancer ? 'bg-brand-700 text-white shadow-xs' : 'text-slate-600'}">
+                Freelancer View
+              </button>
+              <button onclick="setRole('buyer')"
+                class="px-4 py-2 rounded-lg text-xs font-bold transition ${!isFreelancer ? 'bg-brand-700 text-white shadow-xs' : 'text-slate-600'}">
+                Buyer View
+              </button>
+            </div>
+          </div>
+
+          ${isFreelancer ? `
+            <!-- FREELANCER DASHBOARD VIEW -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-500 uppercase">Available Escrow Balance</span>
+                <p class="text-2xl font-display font-extrabold text-brand-700 mt-1">${formatMoney(1420)}</p>
+                <span class="text-xs text-emerald-600 font-semibold mt-1 inline-block">Ready for bKash / UPI / eSewa withdrawal</span>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-500 uppercase">Active Proposals</span>
+                <p class="text-2xl font-display font-extrabold text-slate-900 mt-1">${state.proposals.length}</p>
+                <span class="text-xs text-slate-500 mt-1 inline-block">1 Shortlisted by client</span>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <span>Profile Completion</span>
+                  <span class="text-brand-700">90%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+                  <div class="h-full bg-brand-700 rounded-full" style="width: 90%"></div>
+                </div>
+                <button onclick="navigate('profile')" class="text-xs font-bold text-brand-700 hover:underline mt-2.5 inline-block">
+                  Add Portfolio Item (+10%) →
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Submitted Proposals -->
+              <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200">
+                <h2 class="font-display font-bold text-lg text-slate-900 mb-4">Your Submitted Proposals (${state.proposals.length})</h2>
+                <div class="space-y-3.5">
+                  ${state.proposals.map(prop => `
+                    <div class="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="font-bold text-sm text-slate-900">${prop.jobTitle}</h3>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold self-start ${
+                          prop.status === 'Hired (Escrow Funded)' ? 'bg-emerald-100 text-emerald-800' :
+                          prop.status === 'Shortlisted' ? 'bg-saffron-100 text-saffron-600' : 'bg-slate-100 text-slate-700'
+                        }">
+                          ${prop.status}
+                        </span>
+                      </div>
+                      <p class="text-xs text-slate-600 mt-2 line-clamp-2">${prop.coverLetter}</p>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-500">
+                        <span>Your Bid: <strong class="text-brand-700">${formatMoney(prop.bidUsd)}</strong></span>
+                        <span>Payout Rail: <strong>${prop.payoutMethod}</strong></span>
+                        <span>${prop.submittedAt}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Saved Jobs -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 h-fit">
+                <h2 class="font-display font-bold text-lg text-slate-900 mb-4">Saved Jobs (${savedJobObjects.length})</h2>
+                ${savedJobObjects.length === 0 ? `
+                  <p class="text-xs text-slate-500">No saved jobs yet. Bookmark opportunities in Find Work.</p>
+                ` : `
+                  <div class="space-y-3">
+                    ${savedJobObjects.map(j => `
+                      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-bold text-slate-900 line-clamp-2">${j.title}</p>
+                        <div class="flex items-center justify-between mt-2 text-xs">
+                          <span class="font-extrabold text-brand-700">${formatMoney(j.budgetUsd)}</span>
+                          <button onclick="openApplyModal('${j.id}')" class="font-bold text-brand-700 hover:underline">Apply →</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          ` : `
+            <!-- BUYER DASHBOARD VIEW -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Incoming Proposals to Review / Hire -->
+              <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-display font-bold text-lg text-slate-900">Received Talent Proposals (${state.proposals.length})</h2>
+                  <button onclick="openPostJobDrawer()" class="px-3.5 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold">+ New Job</button>
+                </div>
+
+                <div class="space-y-4">
+                  ${state.proposals.map(prop => {
+                    const c = COUNTRIES[prop.freelancerCountry] || COUNTRIES.BD;
+                    const isHired = prop.status === 'Hired (Escrow Funded)';
+                    return `
+                      <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div>
+                            <div class="flex items-center gap-2">
+                              <span class="font-display font-bold text-base text-slate-900">${prop.freelancerName}</span>
+                              <span class="text-xs px-2 py-0.5 rounded bg-white border border-slate-200 font-semibold">${c.flag} ${c.name}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">For: <strong class="text-slate-700">${prop.jobTitle}</strong></p>
+                          </div>
+                          <div class="sm:text-right">
+                            <span class="text-base font-display font-extrabold text-brand-700">${formatMoney(prop.bidUsd)}</span>
+                            <span class="block text-[11px] font-semibold text-slate-500">${prop.status}</span>
+                          </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600 mt-3 bg-white p-3 rounded-lg border border-slate-100">${prop.coverLetter}</p>
+
+                        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+                          <span class="text-xs text-slate-500">Preferred Wallet: <strong>${prop.payoutMethod}</strong></span>
+                          <div class="flex items-center gap-2">
+                            ${!isHired ? `
+                              <button onclick="shortlistProposal('${prop.id}')"
+                                class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">
+                                Shortlist
+                              </button>
+                              <button onclick="openEscrowModal('${prop.id}')"
+                                class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-xs">
+                                Hire & Fund Escrow
+                              </button>
+                            ` : `
+                              <span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                ✓ Escrow Active
+                              </span>
+                            `}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Active Buyer Job Postings -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 h-fit">
+                <h2 class="font-display font-bold text-lg text-slate-900 mb-4">Your Active Job Posts (${state.jobs.length})</h2>
+                <div class="space-y-3">
+                  ${state.jobs.slice(0, 4).map(j => `
+                    <div class="p-3.5 rounded-xl border border-slate-200">
+                      <p class="text-xs font-bold text-slate-900 line-clamp-1">${j.title}</p>
+                      <div class="flex items-center justify-between mt-2 text-xs text-slate-500">
+                        <span>Budget: <strong class="text-brand-700">${formatMoney(j.budgetUsd)}</strong></span>
+                        <span>${j.proposalsCount} proposals</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function shortlistProposal(propId) {
+      const prop = state.proposals.find(p => p.id === propId);
+      if (!prop) return;
+      prop.status = 'Shortlisted';
+      saveState();
+      renderCurrentRoute();
+      showToast(`${prop.freelancerName} marked as Shortlisted`);
+    }
+
+    function openEscrowModal(propId) {
+      const prop = state.proposals.find(p => p.id === propId);
+      if (!prop) return;
+      document.getElementById('escrow-proposal-id').value = prop.id;
+      document.getElementById('escrow-freelancer-name').textContent = prop.freelancerName;
+      document.getElementById('escrow-amount-display').textContent = formatMoney(prop.bidUsd);
+      document.getElementById('escrow-modal').classList.remove('hidden');
+    }
+    function closeEscrowModal() {
+      document.getElementById('escrow-modal').classList.add('hidden');
+    }
+    function confirmHireEscrow() {
+      const propId = document.getElementById('escrow-proposal-id').value;
+      const rail = document.querySelector('input[name="escrowRail"]:checked')?.value || 'Regional Escrow';
+      const prop = state.proposals.find(p => p.id === propId);
+      if (prop) {
+        prop.status = 'Hired (Escrow Funded)';
+        saveState();
+      }
+      closeEscrowModal();
+      renderCurrentRoute();
+      showToast(`Escrow funded via ${rail}! Contract started.`);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      syncHeaderUI();
+      renderCurrentRoute();
+    });
+  </script>
+</body>
+</html>
